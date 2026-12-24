@@ -99,14 +99,10 @@ em:first-child { margin-top: 0; }
 hr { border: 0; border-top: 1px solid #31394d; margin: 30px 0; }
 section a { color: var(--link); text-decoration: underline; text-decoration-color: #9ed5ff50; text-underline-offset: 4px; overflow-wrap: anywhere; }
 #interests h3:not(:first-child) { border-top: 1px solid #31394d; margin-top: 24px; padding-top: 24px; }
-dl { margin: 0; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px 26px; }
-dt { font-size: 17px; margin: 0; }
-dt:nth-of-type(1) { grid-row: 1; grid-column: 1; }
-dd:nth-of-type(1) { grid-row: 2; grid-column: 1; }
-dt:nth-of-type(2) { grid-row: 1; grid-column: 2; }
-dd:nth-of-type(2) { grid-row: 2; grid-column: 2; }
-dt:nth-of-type(3) { grid-row: 3; grid-column: 1/-1; border-top: 1px solid #31394d; padding-top: 18px; margin-top: 5px; }
-dd:nth-of-type(3) { grid-row: 4; grid-column: 1/-1; }
+#skills dl { margin: 0; display: block; min-width: 0; }
+#skills dt { font-size: 19px; margin: 0 0 9px; }
+#skills dd { margin: 0; }
+#skills dt:not(:first-child) { border-top: 1px solid #31394d; margin-top: 24px; padding-top: 24px; }
 #talks { border-color: #3c4561; }
 #contact a { display: inline-block; margin: 4px 0; }
 footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding: 22px 0 35px; margin-top: 36px; font-size: 13px; color: #a5afc3; }
@@ -136,9 +132,8 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
   .hero .hero-affiliation { padding-top: 13px; }
   section { margin: 14px 0; padding: 26px 23px; row-gap: 19px; border-radius: 14px; }
   h3 { font-size: 18px; }
-  dl { display: block; }
-  dt:not(:first-child) { border-top: 1px solid #31394d; margin-top: 20px; padding-top: 18px; }
-  dd { margin-top: 7px; }
+  #skills dt { font-size: 18px; }
+  #skills dt:not(:first-child) { margin-top: 20px; padding-top: 18px; }
   footer { margin-top: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { a { transition: none; } }
