@@ -146,7 +146,7 @@
 #dashboard .hero h1{font-size:clamp(25px,4vw,40px);line-height:1.28;margin-bottom:5px}
 #dashboard .hero .sub{font-size:clamp(15px,2.4vw,21px)}
 #dashboard .hero .credit{font-size:13px;font-weight:500;margin:8px 0;color:#b9c9dc;direction:ltr}
-[dir=rtl] #dashboard .hero .credit{text-align:right}
+[dir=rtl] #dashboard .hero .credit{text-align:right;direction:rtl}[dir=rtl] .site-footer a{direction:rtl}
 #dashboard .hero .credit a,.site-footer a{color:inherit;text-decoration:none}
 #dashboard .hero .credit a:hover,.site-footer a:hover{text-decoration:underline;color:var(--accent)}
 #dashboard .hero #locked{font-size:14px;color:#d4deed;margin:8px 0 0;max-width:580px}
@@ -218,7 +218,7 @@ const goTop=()=>window.scrollTo({top:0,behavior:'auto'});
 function shell(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';$('lang').textContent=T('فارسی','English');
  $('heading').textContent=T('Clinical Computational Neuroscience','علوم اعصاب محاسباتی بالینی');$('subtitle').textContent=T('Interactive Learning & Virtual Laboratory','یادگیری تعاملی و آزمایشگاه مجازی');
- $('brand').textContent=$('heading').textContent;$('credit').textContent='Developed by Reza Ebrahimzadeh, MD';$('home').textContent=T('← Course','→ بازگشت به دوره');
+ $('brand').textContent=$('heading').textContent;$('credit').textContent=document.querySelector('.site-footer a').textContent=T('Developed by Reza Ebrahimzadeh, MD','طراحی و توسعه: رضا ابراهیم‌زاده، پزشک عمومی');$('home').textContent=T('← Course','→ بازگشت به دوره');
  $('footer').textContent=T('Educational simulations • No patient-specific diagnosis or treatment • Progress is stored on this device only.','شبیه‌سازی آموزشی • نه برای تشخیص یا درمان فردی • پیشرفت فقط روی همین دستگاه ذخیره می‌شود.');
 }
 function view(which){for(let id of ['dashboard','lesson','resources'])$(id).hidden=id!==which;$('home').hidden=which==='dashboard';goTop()}
