@@ -150,15 +150,30 @@
 #dashboard .hero .credit a,.site-footer a{color:inherit;text-decoration:none}
 #dashboard .hero .credit a:hover,.site-footer a:hover{text-decoration:underline;color:var(--accent)}
 #dashboard .hero #locked{font-size:14px;color:#d4deed;margin:8px 0 0;max-width:580px}
-.course-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start;margin:15px 0 24px}
-.course-progress{padding:10px 14px;border:1px solid var(--edge);background:var(--panel);border-radius:10px;min-width:0}
-.course-progress .progress{height:7px;margin:9px 0 2px}.course-progress{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center}.course-progress>.row,.course-progress>.progress{grid-column:1}.course-start{grid-column:2;grid-row:1/span 2;white-space:nowrap;align-self:center}@media(max-width:520px){.course-progress{grid-template-columns:minmax(0,1fr)}.course-start{grid-column:1;grid-row:3;margin-top:8px;width:100%}}
+/* Learning is the primary action; resources and paths are secondary. */
+.course-toolbar{display:flex;flex-direction:column;gap:12px;margin:17px 0 26px}
+.course-progress{display:grid;grid-template-columns:minmax(0,1fr) minmax(175px,250px);gap:22px;align-items:center;padding:21px 23px;border:1px solid #36535b;background:linear-gradient(115deg,rgba(117,220,207,.075),transparent 70%),var(--panel);border-radius:14px;min-width:0}
+.course-progress-main{min-width:0}
+.course-progress-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.course-progress-heading strong{font-size:17px;line-height:1.5}
 .progress-label{color:var(--muted);font-size:13px;font-weight:600}
-.course-menu{margin:0;padding:10px 13px;min-width:145px;background:var(--panel);border-color:var(--edge)}
-.course-menu[open]{grid-column:1/-1;order:2}
-.course-menu .tool-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.course-menu h3{margin:14px 0 0;font-size:15px}
-.course-menu button{font-size:13px}
+.course-progress .progress{height:9px;margin:12px 0 0;background:#334357;border-radius:20px;overflow:hidden}
+.course-progress .progress span{border-radius:20px}
+.course-next{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0;padding-inline-start:20px;border-inline-start:1px solid var(--edge)}
+.course-next .course-start{font-size:15px;min-height:44px;white-space:normal;width:100%;text-align:center}
+.course-next-name{color:var(--muted);font-size:12px;line-height:1.45;text-align:center;overflow-wrap:anywhere}
+.course-resource-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(165px,230px);gap:18px;align-items:start;padding:12px 16px 13px;background:var(--panel);border:1px solid var(--edge);border-radius:12px}
+.course-tools-title,.course-path-label{display:block;color:var(--muted);font-weight:650;font-size:12px;margin:0 0 7px;line-height:1.45}
+.course-tools-links{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.course-tools-links button{font-size:12.5px;line-height:1.5;padding:7px 10px;min-height:36px;border-radius:7px;background:transparent;color:var(--text);border:1px solid var(--edge);text-align:start}
+.course-tools-links button:not(:disabled):hover{background:#26364b;border-color:#7896a8;color:var(--accent)}
+.course-tools-links button:disabled{opacity:.42}
+.course-path{min-width:0;border-inline-start:1px solid var(--edge);padding-inline-start:16px}
+.course-path select{display:block;width:100%;min-height:36px;max-width:100%;font:inherit;font-size:12.5px;color:var(--text);background:#263247;border:1px solid var(--edge);border-radius:7px;padding:7px 10px;cursor:pointer}
+.course-path select:focus-visible,.course-tools-links button:focus-visible,.course-start:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.course-mastery{font-size:11.5px;color:var(--muted);margin:7px 0 0;line-height:1.45}
+@media(max-width:720px){.course-progress{padding:16px;gap:14px;grid-template-columns:minmax(0,1fr) minmax(150px,200px)}.course-next{padding-inline-start:14px}.course-resource-bar{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}.course-path{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--edge);padding-top:10px}.course-path select{max-width:100%}.course-tools-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:470px){.course-progress{grid-template-columns:minmax(0,1fr);gap:13px}.course-next{padding-inline-start:0;border-inline-start:0;padding-top:12px;border-top:1px solid var(--edge)}.course-next-name{font-size:12px}.course-progress-heading strong{font-size:15px}.course-progress .progress{margin-top:9px}}
 .course-module{margin-top:24px}
 .course-module h2{font-size:clamp(19px,2.5vw,25px);margin:0 0 12px}
 .lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -168,7 +183,7 @@
 .lesson-card p{font-size:14px;line-height:1.65;color:#c5d0e0;margin:0;flex:1}
 .lesson-card-meta{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px}
 .lesson-card-actions{display:flex;gap:8px;margin-top:3px;align-items:stretch}
-.lesson-card .lesson-start{flex:1;width:auto;text-align:center;min-height:42px}
+.lesson-card .lesson-start{flex:1;width:auto;text-align:center;min-height:42px;background:#243549;color:#b9efe8;border:1px solid #3e566b}.lesson-card .lesson-start:hover{background:#304758;border-color:var(--accent);color:var(--accent)}
 .lab-button{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;padding:9px;width:44px;color:var(--accent);flex-shrink:0}
 .lab-button.lab-text{width:auto;padding:10px 16px}
 .lab-button svg{flex-shrink:0}
@@ -184,7 +199,7 @@
 .finish-primary button{min-height:49px}
 .finish-secondary{display:flex;justify-content:space-between;gap:8px}
 .finish-confirmation{display:flex;align-items:center;justify-content:center;color:#a7f1d8;gap:7px;padding:9px;border-radius:9px;background:#193b35;border:1px solid #3e7466}
-@media(max-width:630px){#dashboard .hero{padding:16px}.course-toolbar{gap:7px;margin:12px 0 18px}.course-menu{min-width:0;padding:10px}.course-menu summary{font-size:13px}.course-progress{padding:10px}.course-progress .row{gap:5px;flex-wrap:wrap}.course-progress .row strong{font-size:13px}.progress-label{font-size:12px}.lesson-grid{grid-template-columns:minmax(0,1fr)}.lesson-card{padding:13px 15px}.lesson-card-title h3{font-size:16px}.course-module{margin-top:20px}}
+@media(max-width:630px){#dashboard .hero{padding:16px}.course-toolbar{gap:10px;margin:12px 0 20px}.progress-label{font-size:12px}.lesson-grid{grid-template-columns:minmax(0,1fr)}.lesson-card{padding:13px 15px}.lesson-card-title h3{font-size:16px}.course-module{margin-top:20px}}
 
 </style></head><body>
 <div class="topbar"><button id="home" class="ghost" hidden>← Course</button><span id="brand">Clinical Computational Neuroscience</span><button id="lang" class="ghost">فارسی</button></div>
@@ -232,12 +247,13 @@ function renderDash(){
  $('locked').textContent=T('Learn through clinical questions, then test your hypotheses in the lab.','از پرسش بالینی شروع کنید و فرضیه‌هایتان را در آزمایشگاه بررسی کنید.');
  const started=records.some(r=>r.max||r.complete||Object.keys(r.answers||{}).length||r.walk?.baseline),next=data.labs.find(l=>l[5]===state.lastLesson&&!rec(l[5]).complete)||data.labs.find(l=>!rec(l[5]).complete&&(rec(l[5]).max||Object.keys(rec(l[5]).answers||{}).length))||data.labs.find(l=>!rec(l[5]).complete)||data.labs[0];
  $('hero-actions').hidden=true;$('hero-actions').innerHTML='';
- let html='<div class="course-toolbar"><div class="course-progress"><div class="row spread"><strong>'+T('Course progress','پیشرفت دوره')+'</strong><span class="progress-label">'+ratio(done,17)+' '+T('completed','تکمیل‌شده')+'</span></div><div class="progress" role="progressbar" aria-label="'+T('Course progress','پیشرفت دوره')+'" aria-valuenow="'+done+'" aria-valuemax="17"><span style="width:'+done/17*100+'%"></span></div>'+b(done===data.labs.length?T('Review learning','مرور دوره'):started||state.lastLesson?T('Resume learning','ادامه یادگیری'):T('Start learning','شروع یادگیری'),'open:'+next[5],'course-start')+'</div><details class="course-menu"'+(filter!=='all'?' open':'')+'><summary>'+T('Course tools','ابزارهای دوره')+'</summary><div class="tool-group">'+b(T('Introduction to modeling','مقدمه مدل‌سازی'),'intro','ghost')+b(T('Glossary & prerequisites','واژه‌نامه و پیش‌نیازها'),'glossary','ghost')+b(T('Learning notebook','دفترچه یادگیری'),'notebook','ghost')+b(T('Review a previous concept','مرور یک مفهوم قبلی'),'review','ghost',!master)+'</div><h3>'+T('Learning paths','مسیرهای تخصصی')+'</h3><div class="tool-group">'+Object.entries(pathNames()).map(([k,v])=>b(v,'filter:'+k,k===filter?'active':'ghost')).join('')+'</div><p class="muted small">'+num(master)+' '+T('lessons with understanding checks passed.','درس با بررسی فهم موفق.')+'</p></details></div>';
+ let html='<div class="course-toolbar"><section class="course-progress" aria-label="'+T('Course progress','پیشرفت دوره')+'"><div class="course-progress-main"><div class="course-progress-heading"><strong>'+T('Course progress','پیشرفت دوره')+'</strong><span class="progress-label">'+ratio(done,17)+' '+T('completed','تکمیل‌شده')+'</span></div><div class="progress" role="progressbar" aria-label="'+T('Course progress','پیشرفت دوره')+'" aria-valuenow="'+done+'" aria-valuemin="0" aria-valuemax="17"><span style="width:'+done/17*100+'%"></span></div></div><div class="course-next">'+b(done===data.labs.length?T('Review learning','مرور دوره'):started||state.lastLesson?T('Resume learning','ادامه یادگیری'):T('Start learning','شروع یادگیری'),'open:'+next[5],'course-start')+'<span class="course-next-name">'+E(name(next))+'</span></div></section><div class="course-resource-bar"><nav aria-label="'+T('Course tools','ابزارهای دوره')+'"><span class="course-tools-title">'+T('Course tools','ابزارهای دوره')+'</span><div class="course-tools-links">'+b(T('Introduction to modeling','مقدمه مدل‌سازی'),'intro','ghost')+b(T('Glossary & prerequisites','واژه‌نامه و پیش‌نیازها'),'glossary','ghost')+b(T('Learning notebook','دفترچه یادگیری'),'notebook','ghost')+b(T('Review a previous concept','مرور یک مفهوم قبلی'),'review','ghost',!master)+'</div><p class="course-mastery">'+num(master)+' '+T('lessons with understanding checks passed.','درس با بررسی فهم موفق.')+'</p></nav><div class="course-path"><label class="course-path-label" for="course-path-select">'+T('Learning paths','مسیرهای تخصصی')+'</label><select id="course-path-select">'+Object.entries(pathNames()).map(([k,v])=>'<option value="'+k+'"'+(k===filter?' selected':'')+'>'+E(v)+'</option>').join('')+'</select></div></div></div>';
  if(filter!=='all')html+='<div class="row spread filter-status"><span>'+E(pathNames()[filter])+'</span>'+b(T('Show all lessons','نمایش همه درس‌ها'),'filter:all','ghost')+'</div>';
  stages().forEach((s,i)=>{const ls=data.labs.filter(l=>l[3]===i&&(filter==='all'||paths[filter].includes(l[5])));if(!ls.length)return;html+='<section class="section course-module"><h2>'+E(s[lang==='fa'?1:0])+'</h2><div class="grid lesson-grid">'+ls.map(l=>{let r=rec(l[5]),idx=data.labs.indexOf(l)+1;return '<article class="card lesson-card'+(r.complete?' completed-card':'')+'"><div class="lesson-card-title"><h3>'+E(name(l))+'</h3>'+(r.complete?'<span class="completed-badge" title="'+T('Completed','تکمیل‌شده')+'" aria-label="'+T('Completed','تکمیل‌شده')+'">'+tick()+'</span>':'')+'</div><p>'+E(desc(l))+'</p><div class="lesson-card-meta"><span>'+num(l[4])+' '+T('min','دقیقه')+'</span>'+(r.complete?'<span class="completed-text">'+T('Completed','تکمیل‌شده')+'</span>':r.max?'<span>'+T('In progress','در حال یادگیری')+'</span>':'')+'</div><div class="lesson-card-actions">'+b(r.complete?T('Review lesson','مرور درس'):r.max?T('Resume lesson','ادامه درس'):T('Start lesson','شروع درس'),'open:'+l[5],'lesson-start')+labButton('open-lab:'+l[5])+'</div></article>'}).join('')+'</div></section>'});
  if(!storageOK)html+=note(T('Local storage is unavailable or full. Download your notebook before closing.','ذخیره محلی در دسترس نیست یا پر شده است؛ پیش از بستن صفحه دفترچه را دانلود کنید.'));
  $('course').innerHTML=html;$('course').hidden=false;
 }
+document.addEventListener('change',e=>{if(e.target.id==='course-path-select'&&Object.prototype.hasOwnProperty.call(paths,e.target.value)){filter=e.target.value;renderDash()}});
 function quiz(key,q,r){
  const ans=r.answers[key]; const order=q[1].map((_,i)=>i);
  // Deterministic rotation avoids a predictable correct position while preserving assessment identity.
